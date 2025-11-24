@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurye Talep Formu</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* GENEL SAYFA STİLİ */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* FORM KUTUSU */
+        .form-container {
+            width: 100%;
+            max-width: 900px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+
+        /* BAŞLIK ALANI */
+        .header {
+            background-color: #08123B; /* Koyu lacivert */
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .header p {
+            margin: 10px 0 0;
+            font-size: 14px;
+            color: #b0b8d0;
+        }
+
+        /* İÇERİK ALANI */
+        .form-body {
+            padding: 30px;
+        }
+
+        /* SATIR DÜZENİ (Grid Yapısı) */
+        .row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .col-half {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ETİKETLER (Labels) */
+        label {
+            font-weight: 700;
+            font-size: 14px;
+            color: #000;
+            margin-bottom: 8px;
+            text-align: center; 
+        }
+
+        /* GİRİŞ KUTULARI VE SELECT MENÜLER */
+        .input-field {
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #333;
+            background-color: #fff;
+            width: 100%;
+            box-sizing: border-box;
+            transition: all 0.3s;
+            cursor: pointer;
+            
+            /* Select oku özelleştirme */
+            appearance: none; 
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%2D%22292.4%22%3E%3Cpath%20fill%3D%22%23333%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px top 50%;
+            background-size: 12px auto;
+        }
+        
+        input[type="text"].input-field, textarea.input-field {
+            background-image: none;
+            cursor: text;
+        }
+
+        .input-field:focus {
+            border-color: #08123B;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(8, 18, 59, 0.1);
+        }
+
+        /* SEÇENEK KUTULARI (FIELDSET) */
+        .options-fieldset {
+            border: 2px solid #08123B;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin: 0;
+            height: 100%;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .options-legend {
+            font-weight: 800;
+            font-size: 15px;
+            color: #000;
+            padding: 0 10px;
+            text-align: center;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* RADYO BUTONLARI */
+        .radio-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: #0099ff; 
+        }
+
+        .radio-text b {
+            font-weight: 700;
+            color: #000;
+        }
+        
+        .radio-text {
+            font-size: 14px;
+            color: #333;
+        }
+
+        /* NOT ALANI */
+        textarea.input-field {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* KVKK ONAYI */
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            margin-top: 10px;
+            color: #555;
+        }
+
+        .checkbox-wrapper input {
+            margin-right: 10px;
+            width: 16px;
+            height: 16px;
+        }
+
+        .checkbox-wrapper a {
+            color: #333;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        /* GÖNDER BUTONU */
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background-color: #08123B;
+            color: white;
+            padding: 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #101f5c;
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            margin-top: 12px;
+        }
+
+        /* MOBİL UYUMLULUK */
+        @media (max-width: 768px) {
+            .row {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="header">
+        <h2>Gönderiniz mi var?</h2>
+        <p>Bilgileri doldurun; tek tıkla WhatsApp'a iletelim.</p>
+    </div>
+
+    <div class="form-body">
+        
+        <div class="row">
+            <div class="col-half">
+                <label>Alınacak İlçe</label>
+                <select id="pickupDistrict" class="input-field">
+                    <option value="" disabled selected>İlçe Seçiniz</option>
+                    <option value="Adalar">Adalar</option>
+                    <option value="Arnavutköy">Arnavutköy</option>
+                    <option value="Ataşehir">Ataşehir</option>
+                    <option value="Avcılar">Avcılar</option>
+                    <option value="Bağcılar">Bağcılar</option>
+                    <option value="Bahçelievler">Bahçelievler</option>
+                    <option value="Bakırköy">Bakırköy</option>
+                    <option value="Başakşehir">Başakşehir</option>
+                    <option value="Bayrampaşa">Bayrampaşa</option>
+                    <option value="Beşiktaş">Beşiktaş</option>
+                    <option value="Beykoz">Beykoz</option>
+                    <option value="Beylikdüzü">Beylikdüzü</option>
+                    <option value="Beyoğlu">Beyoğlu</option>
+                    <option value="Büyükçekmece">Büyükçekmece</option>
+                    <option value="Çatalca">Çatalca</option>
+                    <option value="Çekmeköy">Çekmeköy</option>
+                    <option value="Esenler">Esenler</option>
+                    <option value="Esenyurt">Esenyurt</option>
+                    <option value="Eyüpsultan">Eyüpsultan</option>
+                    <option value="Fatih">Fatih</option>
+                    <option value="Gaziosmanpaşa">Gaziosmanpaşa</option>
+                    <option value="Güngören">Güngören</option>
+                    <option value="Kadıköy">Kadıköy</option>
+                    <option value="Kağıthane">Kağıthane</option>
+                    <option value="Kartal">Kartal</option>
+                    <option value="Küçükçekmece">Küçükçekmece</option>
+                    <option value="Maltepe">Maltepe</option>
+                    <option value="Pendik">Pendik</option>
+                    <option value="Sancaktepe">Sancaktepe</option>
+                    <option value="Sarıyer">Sarıyer</option>
+                    <option value="Silivri">Silivri</option>
+                    <option value="Sultanbeyli">Sultanbeyli</option>
+                    <option value="Sultangazi">Sultangazi</option>
+                    <option value="Şile">Şile</option>
+                    <option value="Şişli">Şişli</option>
+                    <option value="Tuzla">Tuzla</option>
+                    <option value="Ümraniye">Ümraniye</option>
+                    <option value="Üsküdar">Üsküdar</option>
+                    <option value="Zeytinburnu">Zeytinburnu</option>
+                </select>
+            </div>
+            <div class="col-half">
+                <label>Teslim Edilecek İlçe</label>
+                <select id="deliveryDistrict" class="input-field">
+                    <option value="" disabled selected>İlçe Seçiniz</option>
+                    <option value="Adalar">Adalar</option>
+                    <option value="Arnavutköy">Arnavutköy</option>
+                    <option value="Ataşehir">Ataşehir</option>
+                    <option value="Avcılar">Avcılar</option>
+                    <option value="Bağcılar">Bağcılar</option>
+                    <option value="Bahçelievler">Bahçelievler</option>
+                    <option value="Bakırköy">Bakırköy</option>
+                    <option value="Başakşehir">Başakşehir</option>
+                    <option value="Bayrampaşa">Bayrampaşa</option>
+                    <option value="Beşiktaş">Beşiktaş</option>
+                    <option value="Beykoz">Beykoz</option>
+                    <option value="Beylikdüzü">Beylikdüzü</option>
+                    <option value="Beyoğlu">Beyoğlu</option>
+                    <option value="Büyükçekmece">Büyükçekmece</option>
+                    <option value="Çatalca">Çatalca</option>
+                    <option value="Çekmeköy">Çekmeköy</option>
+                    <option value="Esenler">Esenler</option>
+                    <option value="Esenyurt">Esenyurt</option>
+                    <option value="Eyüpsultan">Eyüpsultan</option>
+                    <option value="Fatih">Fatih</option>
+                    <option value="Gaziosmanpaşa">Gaziosmanpaşa</option>
+                    <option value="Güngören">Güngören</option>
+                    <option value="Kadıköy">Kadıköy</option>
+                    <option value="Kağıthane">Kağıthane</option>
+                    <option value="Kartal">Kartal</option>
+                    <option value="Küçükçekmece">Küçükçekmece</option>
+                    <option value="Maltepe">Maltepe</option>
+                    <option value="Pendik">Pendik</option>
+                    <option value="Sancaktepe">Sancaktepe</option>
+                    <option value="Sarıyer">Sarıyer</option>
+                    <option value="Silivri">Silivri</option>
+                    <option value="Sultanbeyli">Sultanbeyli</option>
+                    <option value="Sultangazi">Sultangazi</option>
+                    <option value="Şile">Şile</option>
+                    <option value="Şişli">Şişli</option>
+                    <option value="Tuzla">Tuzla</option>
+                    <option value="Ümraniye">Ümraniye</option>
+                    <option value="Üsküdar">Üsküdar</option>
+                    <option value="Zeytinburnu">Zeytinburnu</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-half">
+                <label>Alınacak Semt / Mahalle (isteğe bağlı)</label>
+                <input type="text" id="pickupNeighborhood" class="input-field" placeholder="Semt/Mahalle yazın...">
+            </div>
+            <div class="col-half">
+                <label>Teslim Semti / Mahalle (isteğe bağlı)</label>
+                <input type="text" id="deliveryNeighborhood" class="input-field" placeholder="Semt/Mahalle yazın...">
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-half">
+                <fieldset class="options-fieldset">
+                    <legend class="options-legend">Gönderi Şekli</legend>
+                    
+                    <label class="radio-option">
+                        <input type="radio" name="deliveryType" value="Normal" checked>
+                        <span class="radio-text"><b>Normal</b> (≈ 3 saat)</span>
+                    </label>
+                    
+                    <label class="radio-option">
+                        <input type="radio" name="deliveryType" value="Express">
+                        <span class="radio-text"><b>Express</b> (≈ 1,5 saat)</span>
+                    </label>
+                    
+                    <label class="radio-option">
+                        <input type="radio" name="deliveryType" value="VIP">
+                        <span class="radio-text"><b>VIP</b> (≈ 1 saat)</span>
+                    </label>
+                </fieldset>
+            </div>
+
+            <div class="col-half">
+                <fieldset class="options-fieldset">
+                    <legend class="options-legend">Taşıma Türü</legend>
+                    
+                    <label class="radio-option">
+                        <input type="radio" name="vehicleType" value="Motorlu Kurye" checked>
+                        <span class="radio-text"><b>Motorlu Kurye</b></span>
+                    </label>
+                    
+                    <label class="radio-option">
+                        <input type="radio" name="vehicleType" value="Arabalı Kurye">
+                        <span class="radio-text"><b>Arabalı Kurye</b></span>
+                    </label>
+                </fieldset>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-half" style="flex: 1;">
+                <label>Not (opsiyonel)</label>
+                <textarea id="note" class="input-field" placeholder="Varsa notunuzu buraya yazın..."></textarea>
+            </div>
+        </div>
+
+        <div class="checkbox-wrapper">
+            <input type="checkbox" id="kvkk" checked>
+            <span>Kişisel verilerimin işlenmesini ve <a href="#">KVKK Aydınlatma Metni</a>'ni okuduğumu onaylıyorum.</span>
+        </div>
+
+        <button type="button" onclick="sendToWhatsapp()" class="submit-btn">
+            WhatsApp'a Gönder
+        </button>
+        <p class="footer-text">Butona bastığınızda WhatsApp açılır.</p>
+
+    </div>
+</div>
+
+<script>
+    function sendToWhatsapp() {
+        // GÜNCEL WHATSAPP NUMARASI: 0552 506 83 81 (Uluslararası formatta)
+        var phoneNumber = "905525068381"; 
+
+        // Verileri al
+        var pickupDistrictSelect = document.getElementById("pickupDistrict");
+        var pickupDistrict = pickupDistrictSelect.options[pickupDistrictSelect.selectedIndex].value;
+
+        var deliveryDistrictSelect = document.getElementById("deliveryDistrict");
+        var deliveryDistrict = deliveryDistrictSelect.options[deliveryDistrictSelect.selectedIndex].value;
+        
+        var pickupNeighborhood = document.getElementById("pickupNeighborhood").value;
+        var deliveryNeighborhood = document.getElementById("deliveryNeighborhood").value;
+
+        var deliveryType = document.querySelector('input[name="deliveryType"]:checked').value;
+        var vehicleType = document.querySelector('input[name="vehicleType"]:checked').value;
+        
+        var note = document.getElementById("note").value;
+        var kvkkChecked = document.getElementById("kvkk").checked;
+
+        // Kontroller
+        if (pickupDistrict === "") {
+            alert("Lütfen alınacak ilçeyi seçiniz.");
+            return;
+        }
+        if (deliveryDistrict === "") {
+            alert("Lütfen teslim edilecek ilçeyi seçiniz.");
+            return;
+        }
+
+        if(!kvkkChecked) {
+            alert("Lütfen KVKK metnini onaylayın.");
+            return;
+        }
+
+        // Semt/Mahalle boşsa 'Belirtilmedi' yaz
+        pickupNeighborhood = pickupNeighborhood ? pickupNeighborhood : "Belirtilmedi";
+        deliveryNeighborhood = deliveryNeighborhood ? deliveryNeighborhood : "Belirtilmedi";
+
+        // WhatsApp Mesajı Oluştur (URL encode edilmiş)
+        var message = 
+            "*📦 Yeni Kurye Talebi!*" + "%0a" +
+            "---------------------------" + "%0a" +
+            "*📍 Alınacak Yer:* " + pickupDistrict + " (" + pickupNeighborhood + ")" + "%0a" +
+            "*🏁 Teslim Yeri:* " + deliveryDistrict + " (" + deliveryNeighborhood + ")" + "%0a" +
+            "%0a" +
+            "*🚀 Gönderi Şekli:* " + deliveryType + "%0a" +
+            "*🛵 Araç Türü:* " + vehicleType + "%0a" +
+            "%0a" +
+            "*📝 Müşteri Notu:* " + (note || "Yok");
+
+        // Linki aç
+        var url = "https://wa.me/" + phoneNumber + "?text=" + message;
+        window.open(url, '_blank').focus();
+    }
+</script>
+
+</body>
+</html>
